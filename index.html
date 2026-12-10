@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#181818">
+<title>The Seattle Tapes — Private Collection</title>
+
+<style>
+
+:root {
+    --background: #181818;
+    --panel: #202020;
+    --cream: #e3d8bc;
+    --white: #eeeeee;
+    --muted: #aaaaaa;
+    --border: #383838;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    padding: 48px 10px 32px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    line-height: 1.1;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin: 18px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.artists {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.artist {
+    text-align: center;
+}
+
+.photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #292929;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: transform 0.6s;
+}
+
+.photo:hover img {
+    transform: scale(1.04);
+}
+
+.artist h2 {
+    margin: 12px 0 0;
+    font-size: clamp(19px, 4vw, 29px);
+    letter-spacing: 1px;
+}
+
+.artist p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 18px;
+}
+
+.button {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 12px 15px;
+    color: var(--white);
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.button:hover {
+    border-color: var(--cream);
+    color: var(--cream);
+    background: #242424;
+}
+
+.cornell {
+    margin-top: 38px;
+}
+
+.cornell .photo {
+    aspect-ratio: 16 / 8;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+}
+
+.section {
+    padding-top: 25px;
+    margin-top: 30px;
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    font-size: 30px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.section-intro {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.track {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.track-number {
+    color: #888;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-info h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.track-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.play {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--cream);
+    border: 1px solid #555;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+}
+
+.play:hover {
+    background: var(--cream);
+    color: #181818;
+}
+
+.tag {
+    display: inline-block;
+    color: #bdb298;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.archive {
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+    background: var(--panel);
+    margin: 20px 0;
+}
+
+.archive h3 {
+    margin-top: 0;
+    color: var(--cream);
+}
+
+.archive p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.archive .button {
+    margin: 10px 0;
+}
+
+.lost {
+    text-align: center;
+    padding: 32px 20px;
+    border: 1px solid #5a5143;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg, #24211d, #181818
+    );
+}
+
+.lost h2 {
+    font-size: 27px;
+    letter-spacing: 3px;
+    color: var(--cream);
+}
+
+.lost p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+details summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary {
+    margin-bottom: 25px;
+}
+
+.video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+.credits {
+    color: #999;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.credits a {
+    color: #aaa;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 30px 0 45px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--cream);
+    font-style: italic;
+    font-size: 19px;
+}
+
+footer small {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.top-link {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 14px;
+    }
+
+    header {
+        padding-top: 30px;
+    }
+
+    .artists {
+        gap: 10px;
+    }
+
+    .photo {
+        border-radius: 10px;
+    }
+
+    .artist .button {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .section h2 {
+        font-size: 25px;
+    }
+
+    .track {
+        gap: 12px;
+    }
+
+    .track-info h3 {
+        font-size: 15px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
+
+</style>
+</head>
+
+<body id="inicio">
+
+<main class="container">
+
+<header>
+    <div class="eyebrow">
+        Private Collection · Vol. 01
+    </div>
+
+    <h1>THE SEATTLE TAPES</h1>
+
+    <div class="subtitle">
+        Some things never fade.
+    </div>
+</header>
+
+<!-- PORTADA PRINCIPAL -->
+
+<div class="artists">
+
+    <article class="artist">
+
+        <div class="photo">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Nirvana_around_1992.jpg"
+                alt="Nirvana en 1992">
+        </div>
+
+        <h2>NIRVANA</h2>
+        <p>Buenos Aires · 1992</p>
+
+        <a class="button" href="#nirvana">
+            Explorar archivo
+        </a>
+
+        <div class="credits">
+            <a href="https://commons.wikimedia.org/wiki/File:Nirvana_around_1992.jpg"
+               target="_blank" rel="noopener">
+                P.B. Rage · CC BY-SA 2.0
+            </a> · Blanco y negro
+        </div>
+
+    </article>
+
+    <article class="artist">
+
+        <div class="photo">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lollapalooza_Argentina_(13906932442).jpg"
+                alt="Soundgarden en Argentina">
+        </div>
+
+        <h2>SOUNDGARDEN</h2>
+        <p>Buenos Aires · 2014</p>
+
+        <a class="button" href="#soundgarden">
+            Explorar archivo
+        </a>
+
+        <div class="credits">
+            <a href="https://commons.wikimedia.org/wiki/File:Lollapalooza_Argentina_(13906932442).jpg"
+               target="_blank" rel="noopener">
+                Fotografía y licencia
+            </a> · Blanco y negro
+        </div>
+
+    </article>
+
+</div>
+
+<article class="artist cornell">
+
+    <div class="photo">
+        <img
+            src="https://i.ytimg.com/vi/X-gCdGnmNPA/hqdefault.jpg"
+            alt="Chris Cornell, sesión acústica">
+    </div>
+
+    <h2>CHRIS CORNELL</h2>
+    <p>The voice. The legacy.</p>
+
+    <a class="button" href="#cornell">
+        Descubrir sesiones
+    </a>
+
+</article>
+
+<hr>
+
+<!-- NIRVANA -->
+
+<section class="section" id="nirvana">
+
+    <div class="eyebrow">Archive 01</div>
+    <h2>NIRVANA</h2>
+
+    <p class="section-intro">
+        Grabaciones alternativas, versiones,
+        sesiones y recuerdos de una banda
+        que cambió la historia del rock.
+    </p>
+
+    <div class="archive">
+        <span class="tag">Buenos Aires · Argentina</span>
+
+        <h3>30 de octubre de 1992</h3>
+
+        <p>
+            Estadio Vélez Sarsfield.
+            Coca-Cola Rock Festival.
+            La única presentación de Nirvana en Argentina.
+        </p>
+
+        <a class="button"
+           href="https://www.livenirvana.com/concerts/92/92-10-30.php"
+           target="_blank" rel="noopener">
+            Archivo histórico del concierto
+        </a>
+
+        <a class="button"
+           href="https://mopop.emuseum.com/objects/150904/nirvana-set-list-for-concert-in-buenos-aires-argentina"
+           target="_blank" rel="noopener">
+            Setlist manuscrito original
+        </a>
+
+        <a class="button"
+           href="https://www.youtube.com/results?search_query=Nirvana+Velez+Argentina+1992+full+concert"
+           target="_blank" rel="noopener">
+            Buscar grabación del recital
+        </a>
+
+    </div>
+
+    <div class="track">
+        <span class="track-number">01</span>
+        <div class="track-info">
+            <span class="tag">Rare Recording</span>
+            <h3>Seasons in the Sun</h3>
+            <p>
+                Río de Janeiro, 1993.
+                Una sesión con los integrantes
+                intercambiando instrumentos.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Seasons in the Sun"
+           href="https://www.youtube.com/results?search_query=Nirvana+Seasons+In+The+Sun+official"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">02</span>
+        <div class="track-info">
+            <span class="tag">Demo</span>
+            <h3>Do Re Mi</h3>
+            <p>
+                Una de las últimas composiciones
+                conocidas de Kurt Cobain.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Do Re Mi"
+           href="https://www.youtube.com/results?search_query=Nirvana+Do+Re+Mi+With+The+Lights+Out"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">03</span>
+        <div class="track-info">
+            <span class="tag">Acoustic Session</span>
+            <h3>All Apologies — Rehearsal</h3>
+            <p>
+                Ensayos de la sesión
+                MTV Unplugged de 1993.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar All Apologies"
+           href="https://www.youtube.com/results?search_query=Nirvana+All+Apologies+MTV+Unplugged+rehearsal"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">04</span>
+        <div class="track-info">
+            <span class="tag">Cover</span>
+            <h3>Here She Comes Now</h3>
+            <p>
+                La interpretación de Nirvana
+                de una canción de The Velvet Underground.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Here She Comes Now"
+           href="https://www.youtube.com/results?search_query=Nirvana+Here+She+Comes+Now+studio"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">05</span>
+        <div class="track-info">
+            <span class="tag">Rare Session</span>
+            <h3>Verse Chorus Verse</h3>
+            <p>
+                Una pieza de las sesiones
+                de principios de los noventa.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Verse Chorus Verse"
+           href="https://www.youtube.com/results?search_query=Nirvana+Verse+Chorus+Verse+With+The+Lights+Out"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <a class="top-link" href="#inicio">
+        ↑ Volver al inicio
+    </a>
+
+</section>
+
+<hr>
+
+<!-- SOUNDGARDEN -->
+
+<section class="section" id="soundgarden">
+
+    <div class="eyebrow">Archive 02</div>
+    <h2>SOUNDGARDEN</h2>
+
+    <p class="section-intro">
+        El lado menos conocido de Soundgarden:
+        rarezas, versiones y actuaciones en directo.
+    </p>
+
+    <div class="archive">
+
+        <span class="tag">Buenos Aires · Argentina</span>
+
+        <h3>2 de abril de 2014</h3>
+
+        <p>
+            Lollapalooza Argentina.
+            Hipódromo de San Isidro.
+            Soundgarden en su primera visita al país.
+        </p>
+
+        <a class="button"
+           href="https://www.youtube.com/results?search_query=Soundgarden+Lollapalooza+Argentina+2014+full+concert"
+           target="_blank" rel="noopener">
+            Buscar grabación del recital
+        </a>
+
+        <a class="button"
+           href="https://insidetherockposterframe.blogspot.com/2014/04/soundgarden-santi-pozzi-poster-buenos-Aires-Argentina.html"
+           target="_blank" rel="noopener">
+            Póster original de Santiago Pozzi
+        </a>
+
+        <a class="button"
+           href="https://commons.wikimedia.org/wiki/File:Lollapalooza_Argentina_(13906932442).jpg"
+           target="_blank" rel="noopener">
+            Fotografía del concierto
+        </a>
+
+    </div>
+
+    <div class="track">
+        <span class="track-number">01</span>
+        <div class="track-info">
+            <span class="tag">Cover</span>
+            <h3>Into the Void (Sealth)</h3>
+            <p>
+                Una reinterpretación de Black Sabbath
+                con una letra diferente.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Into the Void"
+           href="https://www.youtube.com/results?search_query=Soundgarden+Into+The+Void+Sealth"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">02</span>
+        <div class="track-info">
+            <span class="tag">Live Session</span>
+            <h3>Blind Dogs</h3>
+            <p>
+                Live from the Artists Den.
+                Una de las piezas menos habituales
+                de sus conciertos.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Blind Dogs"
+           href="https://www.youtube.com/results?search_query=Soundgarden+Blind+Dogs+Live+From+The+Artists+Den"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">03</span>
+        <div class="track-info">
+            <span class="tag">Rare Recording</span>
+            <h3>Kristi</h3>
+            <p>
+                Una rareza recuperada en la
+                recopilación Echo of Miles.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Kristi"
+           href="https://www.youtube.com/results?search_query=Soundgarden+Kristi+Echo+Of+Miles"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">04</span>
+        <div class="track-info">
+            <span class="tag">Cover</span>
+            <h3>Girl U Want</h3>
+            <p>
+                Soundgarden transforma una canción
+                de Devo en una pieza de rock pesado.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Girl U Want"
+           href="https://www.youtube.com/results?search_query=Soundgarden+Girl+U+Want"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">05</span>
+        <div class="track-info">
+            <span class="tag">Lost Recording</span>
+            <h3>Black Rain</h3>
+            <p>
+                Material originado en las sesiones
+                de Badmotorfinger y publicado en 2010.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Black Rain"
+           href="https://www.youtube.com/results?search_query=Soundgarden+Black+Rain+official"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <a class="top-link" href="#inicio">
+        ↑ Volver al inicio
+    </a>
+
+</section>
+
+<hr>
+
+<!-- CHRIS CORNELL -->
+
+<section class="section" id="cornell">
+
+    <div class="eyebrow">Archive 03</div>
+    <h2>CHRIS CORNELL</h2>
+
+    <p class="section-intro">
+        Una voz irrepetible.
+        Canciones reinterpretadas,
+        sesiones íntimas y colaboraciones.
+    </p>
+
+    <div class="archive">
+
+        <span class="tag">Featured Recording</span>
+        <h3>One — U2 & Metallica</h3>
+
+        <p>
+            Chris Cornell combina la música de U2
+            con la letra de Metallica.
+            Houston, 2015.
+        </p>
+
+        <iframe
+            class="video"
+            loading="lazy"
+            src="https://www.youtube-nocookie.com/embed/X-gCdGnmNPA"
+            title="Chris Cornell — One"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen>
+        </iframe>
+
+        <a class="button"
+           href="https://www.youtube.com/watch?v=X-gCdGnmNPA"
+           target="_blank" rel="noopener">
+            Ver directamente en YouTube
+        </a>
+
+    </div>
+
+    <div class="track">
+        <span class="track-number">01</span>
+        <div class="track-info">
+            <span class="tag">Acoustic Cover</span>
+            <h3>Thank You</h3>
+            <p>
+                Una versión acústica
+                de Led Zeppelin.
+                Suecia, 2006.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Thank You"
+           href="https://www.youtube.com/results?search_query=Chris+Cornell+Thank+You+Sweden+2006"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">02</span>
+        <div class="track-info">
+            <span class="tag">Special Performance</span>
+            <h3>Redemption Song</h3>
+            <p>
+                Chris Cornell y su hija Toni,
+                interpretando a Bob Marley.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Redemption Song"
+           href="https://www.youtube.com/results?search_query=Chris+Cornell+Toni+Cornell+Redemption+Song+live"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">03</span>
+        <div class="track-info">
+            <span class="tag">Acoustic Cover</span>
+            <h3>Nothing Compares 2 U</h3>
+            <p>
+                Su interpretación acústica
+                de la composición de Prince.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Nothing Compares 2 U"
+           href="https://www.youtube.com/results?search_query=Chris+Cornell+Nothing+Compares+2+U+SiriusXM"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">04</span>
+        <div class="track-info">
+            <span class="tag">Cover</span>
+            <h3>Billie Jean</h3>
+            <p>
+                Una versión completamente
+                diferente del clásico de Michael Jackson.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar Billie Jean"
+           href="https://www.youtube.com/results?search_query=Chris+Cornell+Billie+Jean+acoustic"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <div class="track">
+        <span class="track-number">05</span>
+        <div class="track-info">
+            <span class="tag">Rare Collaboration</span>
+            <h3>All Night Thing</h3>
+            <p>
+                Una de las piezas más íntimas
+                de Temple of the Dog.
+            </p>
+        </div>
+        <a class="play"
+           aria-label="Buscar All Night Thing"
+           href="https://www.youtube.com/results?search_query=Temple+Of+The+Dog+All+Night+Thing"
+           target="_blank" rel="noopener">▶</a>
+    </div>
+
+    <a class="top-link" href="#inicio">
+        ↑ Volver al inicio
+    </a>
+
+</section>
+
+<hr>
+
+<!-- CONTENIDO SORPRESA -->
+
+<div class="lost">
+
+    <div class="eyebrow">Bonus Archive · 004</div>
+
+    <h2>THE LOST TAPES</h2>
+
+    <p>
+        Algunas conexiones inesperadas.
+        Historias que merecen ser descubiertas.
+    </p>
+
+    <details>
+
+        <summary class="button">
+            Desbloquear contenido sorpresa
+        </summary>
+
+        <div class="track">
+            <span class="track-number">01</span>
+            <div class="track-info">
+                <h3>Black Hole Sun — Tribute</h3>
+                <p>
+                    Integrantes de Soundgarden y Nirvana
+                    reunidos con Taylor Momsen
+                    en el homenaje a Taylor Hawkins.
+                </p>
+            </div>
+            <a class="play"
+               aria-label="Buscar homenaje Black Hole Sun"
+               href="https://www.youtube.com/results?search_query=Taylor+Momsen+Kim+Thayil+Krist+Novoselic+Black+Hole+Sun+Taylor+Hawkins+2022"
+               target="_blank" rel="noopener">▶</a>
+        </div>
+
+        <div class="track">
+            <span class="track-number">02</span>
+            <div class="track-info">
+                <h3>Hunger Strike</h3>
+                <p>
+                    Temple of the Dog:
+                    Chris Cornell y Eddie Vedder.
+                </p>
+            </div>
+            <a class="play"
+               aria-label="Buscar Hunger Strike"
+               href="https://www.youtube.com/results?search_query=Temple+Of+The+Dog+Hunger+Strike+live+2016"
+               target="_blank" rel="noopener">▶</a>
+        </div>
+
+        <div class="track">
+            <span class="track-number">03</span>
+            <div class="track-info">
+                <h3>Soundgarden's Toy Box</h3>
+                <p>
+                    Un archivo independiente
+                    de material histórico y rarezas.
+                </p>
+            </div>
+            <a class="play"
+               aria-label="Abrir Toy Box"
+               href="https://jeffgarden.com/toybox"
+               target="_blank" rel="noopener">↗</a>
+        </div>
+
+        <div class="track">
+            <span class="track-number">04</span>
+            <div class="track-info">
+                <h3>Live Nirvana</h3>
+                <p>
+                    El archivo de conciertos,
+                    grabaciones y sesiones de Nirvana.
+                </p>
+            </div>
+            <a class="play"
+               aria-label="Abrir Live Nirvana"
+               href="https://www.livenirvana.com/"
+               target="_blank" rel="noopener">↗</a>
+        </div>
+
+    </details>
+
+</div>
+
+<footer>
+
+    <p>The music never dies.</p>
+
+    <small>
+        CHRISTMAS 2026 · SPECIAL EDITION
+        <br>
+        001 / 001
+    </small>
+
+    <div style="margin-top:25px;
+                color:#777;
+                font-size:11px;">
+
+        Colección conmemorativa no oficial.
+        <br>
+        Música, imágenes y grabaciones pertenecen
+        a sus respectivos titulares.
+        <br>
+        Los contenidos externos se abren
+        desde sus fuentes originales.
+
+    </div>
+
+</footer>
+
+</main>
+
+<script>
+
+document.querySelectorAll(".photo img").forEach(function(img) {
+
+    img.addEventListener("error", function() {
+
+        this.style.display = "none";
+
+        const placeholder = document.createElement("div");
+
+        placeholder.textContent = this.alt;
+
+        placeholder.style.cssText =
+            "display:flex;align-items:center;" +
+            "justify-content:center;height:100%;" +
+            "color:#aaa;padding:20px;";
+
+        this.parentElement.appendChild(placeholder);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
